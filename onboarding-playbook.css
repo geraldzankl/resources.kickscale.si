@@ -88,3 +88,13 @@
 @media(max-width:800px){.ob-instance-bar{flex-direction:column;align-items:stretch}.ob-share{flex:initial;width:100%}}
 @media(max-width:480px){.ob-instance-bar{padding:15px}.ob-link-row{flex-direction:column}.ob-link-row button{min-height:43px}.ob-dialog-buttons{flex-direction:column-reverse}}
 @media print{.ob-instance-bar{background:#fff;border:1px solid #dadfe5}.ob-share,.ob-create-button,.ob-create-dialog{display:none!important}}
+
+/* All onboarding tracks are visible; shortcuts jump to each track. */
+.ob-track-navigation{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ob-track-navigation .ob-track-jump{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#fff;border:1px solid #c9dade;border-radius:9px;padding:9px 13px;font-size:13px;font-weight:750;color:#065d64;white-space:nowrap}
+.ob-track-navigation .ob-track-jump:hover,.ob-track-navigation .ob-track-jump:focus-visible{background:#e8faf7;border-color:#28b9b1}
+.ob-track-navigation .ob-track-jump-all{background:#030929;color:#fff;border-color:#030929}
+.ob-track-navigation .ob-track-jump-all:hover{background:#123d50;color:#fff}
+.ob-parallel-hint{margin:0 0 14px;padding:12px 15px;border-radius:9px;background:#effaf8;border:1px solid #cde9e6;font-size:13px;color:#245363;line-height:1.55}
+.ob-track{scroll-margin-top:26px}
+.ob-track:target{outline:2px solid #2BCCC5;outline-offset:3px}
