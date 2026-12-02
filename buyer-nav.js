@@ -30,7 +30,7 @@ function markup(includeLocale){
  [isDe?'ROI-Rechner':'ROI Calculator',roi,'roi-calculator'],
  ['Onboarding','/'+lang+'/onboarding/','onboarding'],
  ['Support','/'+lang+'/support/','support'],
- [isDe?'Rechtliches & Datenschutz':'Legal & Compliance',legal,'legal']
+ [isDe?'Datenschutz':'Privacy',legal,'legal']
  ];
  const path=location.pathname;
  const items=links.map(([label,href,segment])=>{
