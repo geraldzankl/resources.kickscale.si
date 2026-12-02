@@ -98,3 +98,16 @@
 .ob-parallel-hint{margin:0 0 14px;padding:12px 15px;border-radius:9px;background:#effaf8;border:1px solid #cde9e6;font-size:13px;color:#245363;line-height:1.55}
 .ob-track{scroll-margin-top:26px}
 .ob-track:target{outline:2px solid #2BCCC5;outline-offset:3px}
+
+/* Customer onboarding: accessible in-place tabs instead of long-scroll jump links. */
+.ob-track-navigation{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.ob-track-navigation .ob-track-tab{appearance:none;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#fff;border:1px solid #c9dade;border-radius:9px;padding:10px 14px;font-size:13px;font-weight:750;color:#065d64;white-space:nowrap;cursor:pointer}
+.ob-track-navigation .ob-track-tab:hover,.ob-track-navigation .ob-track-tab:focus-visible{background:#e8faf7;border-color:#28b9b1}
+.ob-track-navigation .ob-track-tab[aria-selected="true"]{background:#030929;color:#fff;border-color:#030929}
+.ob-track-navigation .ob-track-tab[aria-selected="true"]:hover{background:#123d50;color:#fff}
+.ob-utility-links{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:0 0 20px;font-size:12px;color:#99a7b5}
+.ob-utility-links button{appearance:none;background:transparent!important;border:0!important;padding:3px 0!important;color:#0b7775;font-size:12px;font-weight:650;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ob-utility-links button:hover,.ob-utility-links button:focus-visible{color:#030929}
+.ob-track[hidden],.ob-acceptance[hidden]{display:none!important}
+.ob-tracks{scroll-margin-top:28px}
+@media print{.ob-utility-links{display:none!important}.ob-track[hidden],.ob-acceptance[hidden]{display:block!important}}
