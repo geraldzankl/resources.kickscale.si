@@ -87,6 +87,22 @@ function taskHTML(t){
  '<select data-status-select="'+esc(t.id)+'" aria-label="'+esc(t.title)+' — '+esc(txt.progress)+'">'+
  Object.keys(statusText).map(s=>'<option value="'+s+'"'+(s===status?' selected':'')+'>'+esc(statusText[s])+'</option>').join("")+'</select></div>'
 }
+let activeTrack="all";
+const trackIds=["all","admin","lead","users","gate"];
+function selectTrack(next){
+ if(!trackIds.includes(next))return;
+ activeTrack=next;
+ host.querySelectorAll('[data-track-tab]').forEach(tab=>{
+  const selected=tab.dataset.trackTab===next;
+  tab.setAttribute("aria-selected",String(selected));
+  tab.tabIndex=selected?0:-1;
+ });
+ host.querySelectorAll('[data-track-panel]').forEach(panel=>{
+  panel.hidden=next!=="all"&&panel.dataset.trackPanel!==next;
+ });
+ const acceptance=host.querySelector("[data-gate-acceptance]");
+ if(acceptance)acceptance.hidden=next!=="all"&&next!=="gate";
+}
 function render(){
  const completed=tasks.filter(t=>(store.tasks[t.id]||{}).status==="done").length;
  host.innerHTML='<section class="ob-instance-bar">'+(instanceKey?
@@ -97,11 +113,10 @@ function render(){
  '<h2 class="ob-stages-heading" id="call-review">'+esc(txt.callHeading)+'</h2><div class="ob-call-steps">'+txt.calls.map(([title,desc])=>'<div><strong>'+esc(title)+'</strong>'+esc(desc)+'</div>').join("")+'</div>'+
  '<section id="checklist"><h2 class="ob-stages-heading">'+(lang==="de"?"Checkliste nach Rollen":"Role-based implementation checklist")+'</h2><p class="ob-parallel-hint">'+esc(txt.parallelHint)+'</p>'+
  '<div class="ob-progress"><span>'+esc(txt.progress)+' · '+completed+'/'+tasks.length+'</span><div class="ob-progress-track" role="progressbar" aria-valuenow="'+completed+'" aria-valuemax="'+tasks.length+'" aria-valuemin="0"><div style="width:'+(100*completed/tasks.length).toFixed(1)+'%"></div></div></div>'+
- '<div class="ob-controls ob-track-navigation" aria-label="'+esc(lang==="de"?"Zu einem Bereich springen":"Jump to a track")+'">'+[["all",txt.all],["admin",txt.admin],["lead",txt.teamLead],["users",txt.users],["gate",txt.gate]].map(([id,name])=>'<a class="ob-track-jump'+(id==="all"?' ob-track-jump-all':'')+'" href="#'+(id==="all"?'checklist':'track-'+id)+'">'+esc(name)+'</a>').join("")+
- '<button type="button" data-export>'+esc(txt.export)+'</button><button type="button" data-print>'+esc(txt.print)+'</button>'+
- '<button type="button" class="ob-create-button" data-create-dialog>'+esc(instanceKey?i18n.newFromTemplate:i18n.newChecklist)+' +</button>'+(instanceKey?'':'<button type="button" data-reset>'+esc(txt.clear)+'</button>')+'</div>'+
- '<div class="ob-tracks">'+groups.map(g=>{const title=lang==="de"?g.de:g.en,description=lang==="de"?g.deDesc:g.enDesc,gtasks=tasks.filter(t=>t.group===g.id),gd=gtasks.filter(t=>(store.tasks[t.id]||{}).status==="done").length;return '<section class="ob-track" id="track-'+g.id+'"><div class="ob-track-header"><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p></div>'+gtasks.map(taskHTML).join("")+'<div class="ob-track-summary">'+gd+' / '+gtasks.length+' '+esc(txt.done)+'</div></section>'}).join("")+'</div></section>'+
- '<section class="ob-acceptance" id="acceptance"><h3>'+esc(txt.accepted)+'</h3><p>'+esc(txt.acceptance)+'</p>'+
+ '<div class="ob-controls ob-track-navigation" role="tablist" aria-label="'+esc(lang==="de"?"Checklisten-Bereiche":"Checklist sections")+'">'+[["all",txt.all],["admin",txt.admin],["lead",txt.teamLead],["users",txt.users],["gate",txt.gate]].map(([id,name])=>'<button type="button" id="ob-tab-'+id+'" class="ob-track-tab" role="tab" data-track-tab="'+id+'" aria-controls="'+(id==="all"?"ob-track-panels":"track-"+id)+'" aria-selected="'+(activeTrack===id)+'" tabindex="'+(activeTrack===id?0:-1)+'">'+esc(name)+'</button>').join("")+'</div>'+
+ '<div class="ob-utility-links"><button type="button" data-export>'+esc(txt.export)+'</button><span aria-hidden="true">·</span><button type="button" data-print>'+esc(txt.print)+'</button></div>'+
+ '<div class="ob-tracks" id="ob-track-panels">'+groups.map(g=>{const title=lang==="de"?g.de:g.en,description=lang==="de"?g.deDesc:g.enDesc,gtasks=tasks.filter(t=>t.group===g.id),gd=gtasks.filter(t=>(store.tasks[t.id]||{}).status==="done").length;return '<section class="ob-track" id="track-'+g.id+'" role="tabpanel" data-track-panel="'+g.id+'" aria-labelledby="ob-tab-'+g.id+'"'+(activeTrack!=="all"&&activeTrack!==g.id?" hidden":"")+'><div class="ob-track-header"><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p></div>'+gtasks.map(taskHTML).join("")+'<div class="ob-track-summary">'+gd+' / '+gtasks.length+' '+esc(txt.done)+'</div></section>'}).join("")+'</div></section>'+
+ '<section class="ob-acceptance" id="acceptance" data-gate-acceptance'+(activeTrack!=="all"&&activeTrack!=="gate"?" hidden":"")+'><h3>'+esc(txt.accepted)+'</h3><p>'+esc(txt.acceptance)+'</p>'+
  '<label for="ob-decision">'+esc(txt.decision)+'</label><select id="ob-decision">'+txt.options.map((o,i)=>'<option value="'+i+'"'+(String(store.decision||"0")===String(i)?' selected':'')+'>'+esc(o)+'</option>').join("")+'</select>'+
  '<label for="ob-signoff">'+esc(txt.signature)+'</label><textarea id="ob-signoff" placeholder="'+esc(txt.signature)+'">'+esc(store.signoff||"")+'</textarea></section>'+
  '<section class="ob-info" id="scope"><h3>'+esc(txt.scope)+'</h3><p>'+esc(txt.scopeText)+'</p><p><a href="/'+lang+'/support/">Support & escalation →</a> · <a href="https://intercom.help/kickscale-gmbh/'+lang+'/" target="_blank" rel="noopener noreferrer">Help Center ↗</a></p></section>'+
@@ -127,6 +142,7 @@ host.addEventListener("input",e=>{
 });
 host.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
+ if(b.hasAttribute("data-track-tab")){selectTrack(b.dataset.trackTab);return;}
  if(b.hasAttribute("data-reload-instance")){loadInstance();return;}
  if(b.hasAttribute("data-create-dialog")){host.querySelector("#ob-create-dialog")?.showModal();return;}
  if(b.hasAttribute("data-cancel-dialog")){host.querySelector("#ob-create-dialog")?.close();return;}
@@ -138,13 +154,22 @@ host.addEventListener("click",e=>{
  }
 
  if(b.hasAttribute("data-print")){window.print();return;}
- if(b.hasAttribute("data-reset")){if(window.confirm(lang==="de"?"Lokale Checkliste wirklich zurücksetzen?":"Reset this device's checklist?")){store={tasks:{},decision:"0",signoff:""};save();render();}return;}
  if(b.hasAttribute("data-export")){
  const rows=[["Task ID","Track","Day","Task","Owner","Status","Notes / Evidence"],...tasks.map(t=>[t.id,t.group,t.day,t.title,t.owner,statusText[(store.tasks[t.id]||{}).status||"open"],(store.tasks[t.id]||{}).note||""]),[],["Decision",txt.options[Number(store.decision||0)]||txt.options[0]],["Approver",store.signoff||""]];
  const csv="\uFEFF"+rows.map(row=>row.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\r\n");
  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="kickscale-onboarding-"+lang+".csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
  }
+});
+host.addEventListener("keydown",e=>{
+ const current=e.target.closest('[data-track-tab]');
+ if(!current||!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;
+ e.preventDefault();
+ const index=trackIds.indexOf(current.dataset.trackTab);
+ const next=e.key==="Home"?0:e.key==="End"?trackIds.length-1:
+   e.key==="ArrowRight"?(index+1)%trackIds.length:(index+trackIds.length-1)%trackIds.length;
+ selectTrack(trackIds[next]);
+ host.querySelector('[data-track-tab="'+trackIds[next]+'"]')?.focus();
 });
 host.addEventListener("submit",async e=>{
  const form=e.target;if(form.id!=="ob-create-form")return;
