@@ -58,4 +58,4 @@
 })();
 
 /* Load the shared buyer-facing navigation for public resources. */
-(function(){var s=document.createElement("script");s.src="/buyer-nav.js?v=20261122";s.defer=true;document.head.appendChild(s)})();
+(function(){var s=document.createElement("script");s.src="/buyer-nav.js?v=20261202a";s.defer=true;document.head.appendChild(s)})();
