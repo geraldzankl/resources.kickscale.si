@@ -53,3 +53,38 @@
 @media(max-width:950px){.ob-stages,.ob-call-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.ob-shell{padding:0 16px}.ob-stages,.ob-call-steps{grid-template-columns:1fr}.ob-task{grid-template-columns:1fr;gap:8px;padding:15px}.ob-task select{max-width:200px;margin-left:33px}.ob-track-header{padding:16px}.ob-progress{flex-wrap:wrap}.ob-progress-track{min-width:100%}}
 @media print{header nav,footer,.ob-controls,.ob-info{display:none!important}.ob-task{break-inside:avoid}.ob-tracks{gap:10px}.ob-stage{break-inside:avoid}.ob-progress{border:0}.ob-shell{max-width:none}}
+
+/* Private, share-by-link onboarding workspaces */
+.ob-instance-bar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 23px;padding:20px 22px;background:#effaf8;border:1px solid #a9ddd7;border-radius:14px}
+.ob-instance-info{flex:1;min-width:0}
+.ob-instance-eyebrow{display:block;color:#05817e;font-size:11px;font-weight:850;letter-spacing:.085em;text-transform:uppercase;margin-bottom:7px}
+.ob-instance-info h2{margin:0 0 5px;color:#030929;font-size:clamp(20px,2.4vw,27px);overflow-wrap:anywhere}
+.ob-instance-info strong{display:block;font-size:13px;font-weight:650;color:#284f61;line-height:1.55}
+.ob-instance-info p{margin:6px 0 0;font-size:12px;color:#426b78;line-height:1.6}
+.ob-create-button{display:inline-flex!important;justify-content:center;align-items:center;gap:7px;min-height:44px;background:#030929!important;color:#fff!important;border:1px solid #030929!important;border-radius:10px;padding:11px 16px;font-size:13px;font-weight:850;cursor:pointer;text-align:center;white-space:normal}
+.ob-create-button:hover{background:#123d50!important;border-color:#123d50!important}
+.ob-create-button:disabled{opacity:.55;cursor:progress}
+.ob-share{flex:0 1 415px;max-width:100%;min-width:0}
+.ob-share label{display:block;color:#0b5059;font-size:12px;font-weight:850;margin:0 0 7px}
+.ob-link-row{display:flex;gap:8px;align-items:stretch}
+.ob-link-row input{min-width:0;flex:1;background:#fff;border:1px solid #a8c9cd;border-radius:8px;color:#213b55;font-size:12px;padding:10px;overflow:hidden;text-overflow:ellipsis}
+.ob-link-row button{border:0;border-radius:8px;padding:10px 12px;color:#fff;background:#027f7b;cursor:pointer;font-size:12px;font-weight:850;white-space:nowrap}
+.ob-link-row button:hover{background:#065f62}
+[data-shared-save-state]{display:block;min-height:16px;margin-top:8px;color:#248179;font-size:12px;font-weight:700}
+[data-shared-save-state][data-error=true]{color:#b32445}
+.ob-create-dialog{width:min(480px,calc(100vw - 28px));border:1px solid #cfe1e5;border-radius:16px;padding:0;box-shadow:0 25px 85px #03092977;background:#fff;color:#030929}
+.ob-create-dialog::backdrop{background:#0309299c}
+.ob-create-dialog form{padding:27px}
+.ob-create-dialog h3{margin:0 0 9px;color:#030929;font-size:23px}
+.ob-create-dialog p{color:#60738a;font-size:13px;line-height:1.6;margin:0 0 20px}
+.ob-create-dialog label{display:block;font-size:13px;font-weight:800;margin-bottom:8px}
+.ob-create-dialog input[type=text]{box-sizing:border-box;width:100%;border:1px solid #bcd4dd;padding:12px;border-radius:9px;font-size:16px;color:#030929}
+.ob-create-dialog input[type=text]:focus{outline:2px solid #2BCCC5;outline-offset:1px}
+.ob-dialog-buttons{display:flex;justify-content:flex-end;gap:10px;margin-top:19px}
+.ob-dialog-buttons button:not(.ob-create-button){border:1px solid #cbd9df;border-radius:10px;padding:11px 16px;background:#fff;color:#24475b;cursor:pointer;font-size:13px;font-weight:800}
+.ob-dialog-error{margin:14px 0 0!important;color:#ae2144!important}
+.ob-create-dialog [hidden]{display:none!important}
+.ob-info .ob-button{padding:10px 15px;border:1px solid #2BCCC5;background:#030929;color:#fff;border-radius:9px;cursor:pointer}
+@media(max-width:800px){.ob-instance-bar{flex-direction:column;align-items:stretch}.ob-share{flex:initial;width:100%}}
+@media(max-width:480px){.ob-instance-bar{padding:15px}.ob-link-row{flex-direction:column}.ob-link-row button{min-height:43px}.ob-dialog-buttons{flex-direction:column-reverse}}
+@media print{.ob-instance-bar{background:#fff;border:1px solid #dadfe5}.ob-share,.ob-create-button,.ob-create-dialog{display:none!important}}
