@@ -24,22 +24,30 @@ function opposite(){
  return '/'+(isDe?'en':'de')+'/';
 }
 function markup(includeLocale){
- const links=[
- [isDe?'Präsentationen & Demos':'Presentations & Demos',presentations,'presentations'],
- ['Roadmap','/'+lang+'/roadmap/','roadmap'],
- [isDe?'ROI-Rechner':'ROI Calculator',roi,'roi-calculator'],
- ['Onboarding','/'+lang+'/onboarding/','onboarding'],
- ['Support','/'+lang+'/support/','support'],
- [isDe?'Datenschutz':'Privacy',legal,'legal']
- ];
  const path=location.pathname;
- const items=links.map(([label,href,segment])=>{
-  const external=segment==='legal';
-  const active=!external&&path.includes('/'+segment+'/');
-  return '<a href="'+href+'"'+(active?' aria-current="page"':'')+(external?' target="_blank" rel="noopener noreferrer"':'')+'>'+label+(external?' ↗':'')+'</a>';
- }).join('');
+ const resources=[
+  [isDe?'Präsentationen & Demos':'Presentations & Demos',presentations,'presentations'],
+  ['Roadmap','/'+lang+'/roadmap/','roadmap'],
+  [isDe?'ROI-Rechner':'ROI Calculator',roi,'roi-calculator']
+ ];
+ const help=[
+  ['Onboarding','/'+lang+'/onboarding/','onboarding'],
+  ['Support','/'+lang+'/support/','support'],
+  ['Help Center','https://intercom.help/kickscale-gmbh/','external']
+ ];
+ const dropdown=(label,links,group)=>{
+  const active=links.some(([text,href,segment])=>segment!=='external'&&path.includes('/'+segment+'/'));
+  const items=links.map(([text,href,segment])=>{
+   const external=segment==='external';
+   const current=!external&&path.includes('/'+segment+'/');
+   return '<a href="'+href+'"'+(current?' aria-current="page"':'')+(external?' target="_blank" rel="noopener noreferrer"':'')+'>'+text+(external?' ↗':'')+'</a>';
+  }).join('');
+  return '<details class="buyer-menu-group" data-buyer-menu data-buyer-group="'+group+'"><summary'+(active?' class="buyer-menu-active"':'')+'>'+label+'</summary><div class="buyer-menu-panel" role="group" aria-label="'+label+'">'+items+'</div></details>';
+ };
  const locales=includeLocale?'<span class="buyer-locale"><a href="'+(isDe?opposite():location.pathname)+'"'+(!isDe?' aria-current="true"':'')+'>EN</a><a href="'+(isDe?location.pathname:opposite())+'"'+(isDe?' aria-current="true"':'')+'>DE</a></span>':'';
- return items+locales;
+ return dropdown(isDe?'Produktinfos':'Product Info',resources,'product')
+  +dropdown(isDe?'Onboarding & Hilfe':'Onboarding & Support',help,'help')
+  +'<a href="'+legal+'" target="_blank" rel="noopener noreferrer">'+(isDe?'Datenschutz':'Privacy')+' ↗</a>'+locales;
 }
 function renderBuyerNav(){
 const nav=document.querySelector('header .topbar nav.nav') || document.querySelector('header nav#nav');
@@ -49,6 +57,7 @@ if(nav){
  nav.innerHTML=markup(includeLocale);
 }
 const menus=[...document.querySelectorAll('[data-buyer-menu]')];
+for(const menu of menus)menu.addEventListener('toggle',()=>{if(menu.open)menus.forEach(o=>{if(o!==menu)o.open=false})});
 for(const menu of menus){
  menu.addEventListener('pointerenter',()=>{if(matchMedia('(hover:hover) and (pointer:fine)').matches){menus.forEach(o=>{if(o!==menu)o.open=false});menu.open=true;}});
  menu.addEventListener('pointerleave',e=>{if(matchMedia('(hover:hover) and (pointer:fine)').matches && !menu.contains(e.relatedTarget))menu.open=false;});
