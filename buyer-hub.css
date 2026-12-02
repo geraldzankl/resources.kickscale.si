@@ -171,3 +171,13 @@ header:has(.buyer-global-nav) .hero{z-index:0!important}
 .buyer-pdf-copy small{color:#687991;font-size:12px}
 .buyer-pdf-open{font-size:12px;font-weight:800;color:#0b817e;white-space:nowrap}
 @media(max-width:650px){.buyer-pdf-grid{grid-template-columns:1fr}.buyer-pdf-card{padding:14px;gap:11px}}
+
+/* Compact two-dropdown navigation, touch- and keyboard-friendly. */
+.buyer-global-nav{position:relative;overflow:visible!important}
+.buyer-global-nav>.buyer-menu-group{position:relative;z-index:180}
+.buyer-global-nav>.buyer-menu-group>summary.buyer-menu-active{background:#243052;color:#2BCCC5!important}
+.buyer-global-nav .buyer-menu-panel{top:100%!important;left:0;right:auto;z-index:500!important;width:260px;max-width:calc(100vw - 28px);box-shadow:0 20px 46px #01091880;overflow:auto;max-height:min(65vh,420px)}
+.buyer-global-nav>.buyer-menu-group[open]>.buyer-menu-panel{display:flex}
+.buyer-global-nav>.buyer-menu-group .buyer-menu-panel a[aria-current="page"]{background:#21435a;color:#70e9e3!important}
+@media(max-width:760px){.buyer-global-nav .buyer-menu-panel{left:0;right:auto;width:min(270px,calc(100vw - 30px))}}
+@media(max-width:560px){.buyer-global-nav>.buyer-menu-group:last-of-type .buyer-menu-panel{left:auto;right:0}}
