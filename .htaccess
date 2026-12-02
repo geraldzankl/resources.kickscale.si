@@ -31,6 +31,10 @@ Options -Indexes -MultiViews
   RewriteCond %{THE_REQUEST} "\s/+(en|de)/index\.html(?:[?\s])" [NC]
   RewriteRule ^(?:en|de)/index\.html$ /%1/ [R=301,L]
 
+  # Named customer onboarding links; only the 160-bit bearer ID grants access to data via PHP.
+  # The HTML entry remains shared: the API verifies the token before revealing a checklist.
+  RewriteRule ^(en|de)/onboarding/([a-z0-9][a-z0-9-]{0,62}-[a-f0-9]{40})/?$ $1/onboarding/index.html [END]
+
   # Proposal resource hub: explicit clean language routes.
   RewriteRule ^(en|de)/(onboarding|support|about)/?$ $1/$2/index.html [END]
   # Buyer information, presentation materials and interactive ROI (both languages).
