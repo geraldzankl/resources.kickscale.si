@@ -9,6 +9,8 @@ const legal=isDe?'https://www.kickscale.com/legal':'https://www.kickscale.com/en
 const home='/'+lang+'/';
 function opposite(){
  const path=location.pathname;
+ const named=path.match(/^\/(?:en|de)\/onboarding\/([a-z0-9][a-z0-9-]{0,62}-[a-f0-9]{40})\/?$/);
+ if(named)return '/'+(isDe?'en':'de')+'/onboarding/'+named[1]+'/';
  if(/\/(?:en|de)\/(?:product|produkt)\/?/.test(path))return isDe?'/en/product/':'/de/produkt/';
  if(/\/(?:en|de)\/presentations/.test(path))return '/'+(isDe?'en':'de')+'/presentations/';
  if(/\/(?:en|de)\/roi-calculator/.test(path))return '/'+(isDe?'en':'de')+'/roi-calculator/';
