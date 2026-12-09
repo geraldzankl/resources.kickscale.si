@@ -13,6 +13,7 @@ function opposite(){
  if(named)return '/'+(isDe?'en':'de')+'/onboarding/'+named[1]+'/';
  if(/\/(?:en|de)\/(?:product|produkt)\/?/.test(path))return isDe?'/en/product/':'/de/produkt/';
  if(/\/(?:en|de)\/presentations/.test(path))return '/'+(isDe?'en':'de')+'/presentations/';
+ if(/\/(?:en|de)\/videos/.test(path))return '/'+(isDe?'en':'de')+'/videos/';
  if(/\/(?:en|de)\/roi-calculator/.test(path))return '/'+(isDe?'en':'de')+'/roi-calculator/';
  if(/\/(?:en|de)\/roadmap/.test(path))return '/'+(isDe?'en':'de')+'/roadmap/';
  if(/\/(?:en|de)\/support/.test(path))return '/'+(isDe?'en':'de')+'/support/';
@@ -46,6 +47,7 @@ function markup(includeLocale){
  };
  const locales=includeLocale?'<span class="buyer-locale"><a href="'+(isDe?opposite():location.pathname)+'"'+(!isDe?' aria-current="true"':'')+'>EN</a><a href="'+(isDe?location.pathname:opposite())+'"'+(isDe?' aria-current="true"':'')+'>DE</a></span>':'';
  return dropdown(isDe?'Produktinfos':'Product Info',resources,'product')
+  +'<a href="/'+lang+'/videos/"'+(path.includes('/videos/')?' aria-current="page"':'')+'>Videos</a>'
   +dropdown(isDe?'Onboarding & Hilfe':'Onboarding & Support',help,'help')
   +'<a href="'+legal+'" target="_blank" rel="noopener noreferrer">'+(isDe?'Datenschutz':'Privacy')+' ↗</a>'+locales;
 }
