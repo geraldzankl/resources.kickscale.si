@@ -53,4 +53,4 @@ tabs.forEach((tab, index) => {
 document.getElementById("year").textContent = String(new Date().getFullYear());
 
 /* Load the shared buyer-facing navigation for public resources. */
-(function(){var s=document.createElement("script");s.src="/buyer-nav.js?v=20261202-groups";s.defer=true;document.head.appendChild(s)})();
+(function(){var s=document.createElement("script");s.src="/buyer-nav.js?v=20261209-videos";s.defer=true;document.head.appendChild(s)})();
